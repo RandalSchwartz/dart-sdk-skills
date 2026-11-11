@@ -6,7 +6,7 @@ A comprehensive migration guide and tactical runbook for the decoupling of Mater
 
 ## 🧭 Overview & Architectural Decoupling
 
-In modern Flutter architecture, Google decoupled the **Material** and **Cupertino** design libraries from the monolithic `flutter` core SDK. Both component systems are published as standalone packages on `pub.dev`:
+In modern Flutter architecture, Google decoupled the **Material** and **Cupertino** design libraries from the monolithic `flutter` core SDK. Introduced as an opt-in preview in Flutter 3.44 / 3.47 and formally superseding the deprecated in-framework libraries in **Flutter 3.50**, both component systems are published as standalone packages on `pub.dev`:
 * **`material_ui`**: Independent implementation of Material Design (Material 3 and future design iterations).
 * **`cupertino_ui`**: Independent implementation of iOS/macOS human interface guidelines.
 

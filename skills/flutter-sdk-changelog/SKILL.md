@@ -27,8 +27,10 @@ This skill provides an authoritative, structured reference for Flutter framework
 | **`TextTheme.headline1...6`, `bodyText1/2`** | Deprecated in Flutter 3.7+ | `displayLarge...small`, `bodyLarge/Medium` | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |
 | **`ThemeData.accentColor`** | Deprecated in Flutter 2.5+ | `ColorScheme.secondary` | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |
 | **`Scaffold.of(context).showSnackBar()`** | Deprecated in Flutter 2.0 | `ScaffoldMessenger.of(context).showSnackBar()` | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |
-| **`package:flutter/material.dart`** | Monolithic Flutter SDK | `package:material_ui/material_ui.dart` | [Material & Cupertino Migration](references/material-ui-and-cupertino-ui-migration.md) |
-| **`package:flutter/cupertino.dart`** | Monolithic Flutter SDK | `package:cupertino_ui/cupertino_ui.dart` | [Material & Cupertino Migration](references/material-ui-and-cupertino-ui-migration.md) |
+| **`package:flutter/material.dart`** | Deprecated in Flutter 3.50 (Introduced 3.44) | `package:material_ui/material_ui.dart` | [Material & Cupertino Migration](references/material-ui-and-cupertino-ui-migration.md) |
+| **`package:flutter/cupertino.dart`** | Deprecated in Flutter 3.50 (Introduced 3.44) | `package:cupertino_ui/cupertino_ui.dart` | [Material & Cupertino Migration](references/material-ui-and-cupertino-ui-migration.md) |
+| **`DropdownButtonFormField(onChanged: cond ? fn : null)`** | Updated in Flutter 3.50 (`material_ui` 1.8.0) | `DropdownButtonFormField(enabled: cond, onChanged: fn)` | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |
+| **`TextStyle.getParagraphStyle()` (without `hyphens`)** | Updated in Flutter 3.50 | Add `Hyphens? hyphens` parameter (`Hyphens.manual` / `Hyphens.hidden`) | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |
 | **`BottomNavigationBar`** | Legacy M2 Navigation | `NavigationBar` (Material 3) | [Material 3 Guide](references/material-2-to-material-3-guide.md) |
 | **`ToggleButtons`** | Legacy M2 Toggle | `SegmentedButton<T>` (Material 3) | [Material 3 Guide](references/material-2-to-material-3-guide.md) |
 | **`describeEnum(e)`** | Removed in Flutter 3.47 | `e.name` (Dart 2.15+ native property) | [Widget Deprecations](references/widget-deprecations-and-replacements.md) |

@@ -109,6 +109,7 @@ To test that your package actually works with your stated minimum SDK constraint
 
 | Language Feature / Syntax | Minimum Dart SDK | Example Syntax |
 | :--- | :--- | :--- |
+| **`this` Type Promotion & Join-Point Promotion** | `3.15.0` *(beta)* | `if (this is Circle) print(radius);` |
 | **Primary Constructors** | `3.13.0` | `class Point(var int x, var int y);` / `this : assert(...)` |
 | **Constructor keyword shorthands (`new`, `factory`)** | `3.13.0` | `class Point { new(this.x); factory clone(...) => ...; }` |
 | **Private Named Parameters** | `3.12.0` | `Point({required this._x, required this._y});` |
@@ -143,6 +144,8 @@ To test that your package actually works with your stated minimum SDK constraint
 
 | Library API | Minimum Dart SDK | Description |
 | :--- | :--- | :--- |
+| `double.maxSafeInteger` / `minSafeInteger` & `imul32` | `3.15.0` *(beta)* | Safe integer bounds (`dart:core`) & 32-bit wrapping multiply (`dart:math`) |
+| `Int32x4.operator *` & `JSAny` bitwise operators | `3.15.0` *(beta)* | Lane-wise SIMD multiply & JS bitwise operations |
 | `rangeEquals` (typed lists & `ByteData`) | `3.14.0` | High-performance range equality comparison |
 | `NativeFinalizer.callback` & `Abi.iosArm64e` / `macosArm64e` | `3.14.0` | Native finalizer callback pointer & Apple `arm64e` ABIs |
 | `Future.pause([Duration?])` | `3.13.0` | Pause without callback overhead |

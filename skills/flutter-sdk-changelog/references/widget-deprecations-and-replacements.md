@@ -18,6 +18,8 @@ A definitive migration dictionary of deprecated Flutter widgets, properties, met
 | `Radio.activeColor`, `Checkbox.activeColor`       | Deprecated in Flutter 3.22    | `WidgetStateProperty.resolveWith(...)`            | [Control Tinting](#8-control-tinting--widgetstateproperty)       |
 | `describeEnum()`                                  | Removed in Flutter 3.47       | `Enum.name` (Dart 2.15+ native property)          | [describeEnum Migration](#10-describeenum--enumname)             |
 | `ContextMenuButtonType` / `item.type`             | Superseded in Flutter 3.47.9  | `ContextMenuButtonKind` / `item.kind`             | [ContextMenuButtonKind](#14-contextmenubuttontype--contextmenubuttonkind) |
+| `DropdownButtonFormField(onChanged: cond ? fn : null)` | Updated in Flutter 3.50 (`material_ui` 1.8.0) | `DropdownButtonFormField(enabled: cond, onChanged: fn)` | [DropdownButtonFormField enabled](#15-dropdownbuttonformfield-enabled--optional-onchanged) |
+| `TextStyle.getParagraphStyle()` (without `hyphens`) | Updated in Flutter 3.50       | Include `Hyphens? hyphens` parameter (`Hyphens.manual` / `Hyphens.hidden`) | [Soft Hyphen Rendering & Hyphens Enum](#16-soft-hyphen-rendering--hyphens-enum) |
 | `ReorderableListView.onReorder`                   | Deprecated in Flutter 3.44    | `onReorderWithOldAndNewIndex`                     | [ReorderableListView onReorder](#11-reorderablelistview-onreorder--onreorderwitholdandnewindex) |
 | `TextInputConnection.setStyle`                    | Deprecated in Flutter 3.44    | Direct platform text input styling                | [TextInputConnection setStyle](#12-textinputconnectionsetstyle-deprecation) |
 | `cacheExtent` / `cacheExtentStyle`                | Deprecated in Flutter 3.44    | Viewport constraints & cache allocation           | [Scroll cacheExtent](#13-scroll-cacheextent--cacheextentstyle)   |
@@ -385,10 +387,104 @@ String labelForItem(ContextMenuButtonItem item) {
 
 ---
 
-## 15. Upcoming Beta Features (Flutter 3.49 / 3.50+)
+## 15. `DropdownButtonFormField` `enabled` & Optional `onChanged`
 
-### `DropdownButton` Enhancements
-In the Flutter 3.49 / 3.50 beta channel:
-- **`enabled` property**: Explicit boolean property added to `DropdownButton` to disable user interactions directly.
-- **Optional `onChanged`**: `onChanged` is no longer strictly required when `enabled: false` is supplied.
+### Why it Changed (Flutter 3.50 / `material_ui` 1.8.0+)
+Previously, `DropdownButtonFormField` did not have an explicit `enabled` parameter; the only way to disable the field was to pass `null` to the `required` `onChanged` callback (`onChanged: isEnabled ? (val) { ... } : null`). In `package:material_ui` (1.8.0+, Flutter 3.50), `DropdownButtonFormField` adds an explicit `enabled` boolean parameter and makes `onChanged` optional:
+- When `enabled: true`, the field is interactive even if `onChanged` is omitted.
+- When `enabled: false`, the field is disabled and non-interactive even if `onChanged` is provided.
+
+> [!NOTE]
+> This enhancement is available exclusively in standalone `package:material_ui`, not the legacy SDK-bundled `package:flutter/material.dart`.
+
+```dart
+// ❌ Legacy Pattern (Passing conditional null to required onChanged)
+DropdownButtonFormField<String>(
+  value: selectedValue,
+  items: dropdownItems,
+  onChanged: isEditable ? (value) => setState(() => selectedValue = value) : null,
+)
+
+// ✅ Modern (Flutter 3.50 / material_ui 1.8.0+)
+DropdownButtonFormField<String>(
+  value: selectedValue,
+  items: dropdownItems,
+  enabled: isEditable,
+  onChanged: (value) => setState(() => selectedValue = value),
+)
+```
+
+---
+
+## 16. Soft Hyphen Rendering & `Hyphens` Enum
+
+### Why it Changed (Flutter 3.50+)
+On native platforms, Flutter previously broke lines at soft hyphens (`U+00AD`) without drawing a visible hyphen glyph. Flutter 3.50 renders a visible hyphen when a line breaks at a soft hyphen and introduces the `Hyphens` enum (`Hyphens.manual` by default, or `Hyphens.hidden` to suppress the glyph) on `Text`, `RichText`, `TextPainter`, and `dart:ui`'s `ParagraphStyle`. Additionally, `TextStyle.getParagraphStyle` now accepts `Hyphens? hyphens`, requiring custom subclasses that override `getParagraphStyle` to include the parameter:
+
+```dart
+// ❌ Pre-3.50 Custom TextStyle Override
+class CustomTextStyle extends TextStyle {
+  @override
+  ui.ParagraphStyle getParagraphStyle({
+    TextAlign? textAlign,
+    TextDirection? textDirection,
+    TextScaler textScaler = TextScaler.noScaling,
+    String? ellipsis,
+    int? maxLines,
+    TextHeightBehavior? textHeightBehavior,
+    Locale? locale,
+    String? fontFamily,
+    double? fontSize,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    double? height,
+    StrutStyle? strutStyle,
+  }) {
+    return super.getParagraphStyle(textAlign: textAlign, maxLines: maxLines);
+  }
+}
+
+// ✅ Modern (Flutter 3.50+)
+class CustomTextStyle extends TextStyle {
+  @override
+  ui.ParagraphStyle getParagraphStyle({
+    TextAlign? textAlign,
+    TextDirection? textDirection,
+    TextScaler textScaler = TextScaler.noScaling,
+    String? ellipsis,
+    int? maxLines,
+    TextHeightBehavior? textHeightBehavior,
+    Locale? locale,
+    String? fontFamily,
+    double? fontSize,
+    FontWeight? fontWeight,
+    FontStyle? fontStyle,
+    double? height,
+    StrutStyle? strutStyle,
+    ui.Hyphens? hyphens,
+  }) {
+    return super.getParagraphStyle(
+      textAlign: textAlign,
+      maxLines: maxLines,
+      hyphens: hyphens,
+    );
+  }
+}
+```
+
+---
+
+## 17. Flutter 3.50 Platform, Layout & Security Behavioral Migrations
+
+### 1. Right-to-Left (RTL) `WidgetSpan` Visual Ordering
+Paragraph layout now places inline `WidgetSpan` placeholders in bidirectional visual order according to the Unicode bidirectional algorithm rather than raw source order. Remove any manual RTL workarounds (such as reversing `WidgetSpan` source order or applying `Transform.translate` offsets) and keep spans in logical reading order.
+
+### 2. Web `viewport-fit=cover` `SafeArea` Support
+Flutter Web now honors `viewport-fit=cover` in `web/index.html`'s `<meta name="viewport">` tag and populates `FlutterView.viewPadding`, `MediaQuery.paddingOf`, and `SafeArea` from browser CSS `env(safe-area-inset-*)` values. Apps that include `viewport-fit=cover` now render edge-to-edge behind mobile cutouts and notches; wrap edge content in `SafeArea` or remove `viewport-fit=cover` if edge-to-edge rendering is unintended.
+
+### 3. Android Release Mode Security Hardening (`Intent` & Engine Flags)
+To prevent `Intent`-based spoofing and parameter injection in production Android apps:
+- **Engine Flags**: Android release builds ignore engine configuration flags (`--dart-flags`, `--route`, tracing flags) passed via `Intent` extras, reading them strictly from compiled `AndroidManifest.xml` or programmatic configuration before engine initialization. Passing engine flags with `flutter run --release --use-application-binary` now throws a fatal CLI error.
+- **Entrypoint & Route `Intent` Extras**: `FlutterActivity` and `FlutterFragmentActivity` verify the `Intent` sender before honoring `EXTRA_INITIAL_ROUTE`, `EXTRA_DART_ENTRYPOINT`, `EXTRA_DART_ENTRYPOINT_ARGS`, `EXTRA_CACHED_ENGINE_ID`, and `EXTRA_CACHED_ENGINE_GROUP_ID`. Unverified external intents fall back to manifest defaults (deep links matching `<intent-filter>` declarations continue to work normally).
+
 

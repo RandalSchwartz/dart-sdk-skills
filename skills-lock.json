@@ -5,13 +5,13 @@
       "source": "RandalSchwartz/dart-sdk-skills",
       "sourceType": "github",
       "skillPath": "skills/dart-sdk-changelog/SKILL.md",
-      "computedHash": "32c3283462133fa5f654b03aebd9fc314072a804d4986c024265660b4a217780"
+      "computedHash": "ffbcd4c0a387e71cbed9ab8383adfbea311c8a58becdceffa2603faf4ec1f499"
     },
     "flutter-sdk-changelog": {
       "source": "RandalSchwartz/dart-sdk-skills",
       "sourceType": "github",
       "skillPath": "skills/flutter-sdk-changelog/SKILL.md",
-      "computedHash": "40f49d6236ee1dddfe7d4a9c2e06da03e064c2d7c95f099bb3cd53774654f74e"
+      "computedHash": "358cad75810c876094e8c30f87e280155df64b1004ae80fa5e501feff6b9ecc6"
     }
   }
 }

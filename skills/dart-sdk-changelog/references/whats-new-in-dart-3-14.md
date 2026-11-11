@@ -1,6 +1,6 @@
-# What's New in Dart 3.14 (Beta Channel & In-Flight Main)
+# What's New in Dart 3.14
 
-Dart 3.14 introduces the built-in `dart migrate` CLI tool, inline expression evaluation (`dart run -e`), expanded SIMD vector arithmetic in `dart:typed_data` (including hardware WebAssembly SIMD `v128` compilation), high-performance typed array range comparisons (`rangeEquals`), extensive JavaScript interop ergonomics and async function conversion in `dart:js_interop`, native finalizer callback access and `arm64e` ABI constants in `dart:ffi`, the formal deprecation of `dart:mirrors`, and targeted analyzer and linter rules (`future_sync_value`).
+Dart 3.14 (bundled with **Flutter 3.50**) introduces the built-in `dart migrate` CLI tool, inline expression evaluation (`dart run -e`), expanded SIMD vector arithmetic in `dart:typed_data` (including hardware WebAssembly SIMD `v128` compilation), high-performance typed array range comparisons (`rangeEquals`), extensive JavaScript interop ergonomics and async function conversion in `dart:js_interop`, native finalizer callback access and `arm64e` ABI constants in `dart:ffi`, the formal deprecation of `dart:mirrors`, and targeted analyzer and linter rules (`future_sync_value`).
 
 ---
 
@@ -162,14 +162,3 @@ Direct extensions to convert between Dart primitive lists and JavaScript arrays 
   - `dart.library.isolate` now evaluates to `false` in conditional imports (`if (dart.library.isolate)`) when compiling with `dart2wasm` (SDK issue [#64328](https://github.com/dart-lang/sdk/issues/64328)).
 - **`--no-deprecated-js-interop` Flag**: Added `--[no-]deprecated-js-interop` to `dart compile js` (`dart2js`) and `dartdevc` to disallow importing legacy web libraries (`dart:html`, `dart:js`, `dart:js_util`, `dart:svg`, `dart:indexed_db`, `dart:web_audio`, `dart:web_gl`) and evaluate their `dart.library.*` environment conditions to `false` (SDK issue [#63919](https://github.com/dart-lang/sdk/issues/63919)).
 
----
-
-## 3. Preview: In-Flight on `main` (Dart 3.15 Dev Channel)
-
-If targeting the bleeding-edge `main` / `dev` channel (`sdk: '^3.15.0'`):
-- **Type Promotion of `this` (`this-promotion`)**: Graduated to enabled-by-default in Dart 3.15 ([language #1397](https://github.com/dart-lang/language/issues/1397)). Type tests (`if (this is Circle) print(radius);`) and null checks in extensions (`if (this == null) return;`) now promote `this` directly without requiring a `var self = this;` local alias. Accompanied by the `unnecessary_this_alias` lint and automated `dart fix`.
-- **Improved Type Promotion at Control-Flow Join Points**: Common type promotions across control-flow branches are now preserved after the branches join, even when each branch promoted the variable via different intermediate types ([language #4757](https://github.com/dart-lang/language/issues/4757)).
-- **`dart:core` Safe Integer Constants**: Added `double.maxSafeInteger` (`9007199254740991`, `2^53 - 1`) and `double.minSafeInteger` (`-9007199254740991`, `-(2^53 - 1)`).
-- **`dart:math` 32-bit Wrapping Multiplication**: Added `imul32(int a, int b)` for 32-bit signed wrapping multiplication (SDK issue [#64491](https://github.com/dart-lang/sdk/issues/64491)).
-- **Analyzer `operator []=` Diagnostic Consistency**: Reports `argument_type_not_assignable` instead of `invalid_assignment` when a value assigned through `operator []=` (`a[i] = v`, `a[i] op= v`, `a[i] ??= v`, `a[i]++`) is not assignable to the parameter type (SDK issue [#64561](https://github.com/dart-lang/sdk/issues/64561)).
-- **Reproducible Pub Archives**: `dart pub publish` generates deterministic `.tar.gz` archives with zeroed timestamps and normalized permissions.

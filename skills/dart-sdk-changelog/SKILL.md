@@ -31,6 +31,7 @@ When writing or reviewing Dart code, selecting the correct minimum SDK lower bou
 
 | Feature / Syntax | Minimum SDK | Example Syntax | Reference |
 | :--- | :--- | :--- | :--- |
+| **`this` Type Promotion & Join-Point Promotion** | `3.15.0` *(beta)* | `if (this is Circle) print(radius);` | [3.15 Guide](references/whats-new-in-dart-3-15.md) |
 | **Primary Constructors** | `3.13.0` | `class Point(var int x, var int y);` / `this : assert(...)` | [3.13 Guide](references/whats-new-in-dart-3-13.md) |
 | **Constructor Keyword Shorthands** | `3.13.0` | `new(this.x);` / `factory clone(...) => ...;` | [3.13 Guide](references/whats-new-in-dart-3-13.md) |
 | **Private Named Parameters** | `3.12.0` | `Point({required this._x, required this._y});` | [3.12 Guide](references/whats-new-in-dart-3-12.md) |
@@ -89,6 +90,7 @@ When writing or reviewing Dart code, selecting the correct minimum SDK lower bou
 | **Macros & Augmentations** | Metaprogramming | `augment`, `augmented()`, `import augment`, `@JsonCodable()`, 3-phase macro pipeline | [Macros & Augmentations Guide](references/macros-and-augmentations-guide.md) |
 | **Experimental Features** | Compiler Flags | `--enable-experiment`, Beta preview vs stable-gated release tiers, graduation matrix | [Experiments Guide](references/experimental-features-guide.md) |
 | **Legacy Rescue** | Migration Runbook | Dart 1.x/2.x to Modern 3.x modernization pipeline, null-safety bridge, package replacements | [Rescue Guide](references/rescuing-legacy-dart-apps.md) |
+| **Dart 3.15 (Beta)** | Flow Analysis & Math | `this` type promotion, join-point promotion, single `show`/`hide` combinator restriction, `double.maxSafeInteger`, `imul32`, `Int32x4.operator *` | [3.15 Reference](references/whats-new-in-dart-3-15.md) |
 | **Dart 3.14** | CLI, SIMD & JS Interop | `dart migrate`, `dart run -e`, `NativeFinalizer.callback`, `rangeEquals`, fast JS array & async `Function.toJS` conversions | [3.14 Reference](references/whats-new-in-dart-3-14.md) |
 | **Dart 3.13** | Language & Runtime | Primary constructors, `this` constructor body, `new`/`factory` shorthands, `Future.pause`, `List.unmodifiableOf` | [3.13 Reference](references/whats-new-in-dart-3-13.md) |
 | **Dart 3.12** | Language & Tooling | Private named parameters (`Point({this._x})`), `RegExp` spans, `dart run <pkg>@<ver>` | [3.12 Reference](references/whats-new-in-dart-3-12.md) |

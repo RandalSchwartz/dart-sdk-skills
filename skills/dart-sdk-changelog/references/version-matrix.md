@@ -8,7 +8,8 @@ A searchable reference mapping language features, keywords, syntax constructs, a
 
 | Feature / Syntax | Minimum Dart SDK | Example / Keyword | Category |
 | :--- | :--- | :--- | :--- |
-| **`this` Type Promotion & Join-Point Promotion** | `3.15.0` *(dev)* | `if (this is Circle) print(radius);` | Flow Analysis |
+| **`this` Type Promotion & Join-Point Promotion** | `3.15.0` *(beta)* | `if (this is Circle) print(radius);` | Flow Analysis |
+| **Single `show`/`hide` Combinator Restriction** | `3.15.0` *(beta)* | At most one `show` or `hide` per `import`/`export` | Directives |
 | **Primary Constructors** | `3.13.0` | `class Point(var int x, var int y);` / `this : assert(...)` | Classes & OOP |
 | **Constructor Keyword Shorthands** | `3.13.0` | `class Point { new(this.x); factory clone(...) => ...; }` | Constructors |
 | **Private Named Parameters** | `3.12.0` | `Point({required this._x, required this._y});` | Parameters |
@@ -47,6 +48,10 @@ A searchable reference mapping language features, keywords, syntax constructs, a
 
 | API / Feature | Minimum Dart SDK | Library | Description |
 | :--- | :--- | :--- | :--- |
+| `double.maxSafeInteger` / `double.minSafeInteger` | `3.15.0` *(beta)* | `dart:core` | IEEE 754 exact safe integer bounds ($\pm(2^{53} - 1)$) |
+| `imul32(int a, int b)` | `3.15.0` *(beta)* | `dart:math` | 32-bit signed wrapping integer multiplication |
+| `Int32x4.operator *` | `3.15.0` *(beta)* | `dart:typed_data` | Lane-wise 32-bit wrapping multiplication |
+| `JSAnyOperatorExtension` bitwise operators | `3.15.0` *(beta)* | `dart:js_interop` | `leftShift`, `rightShift`, `bitwiseAnd`, `bitwiseOr`, `bitwiseXor`, `bitwiseNot` |
 | `rangeEquals` (typed lists & `ByteData`) | `3.14.0` | `dart:typed_data` | High-performance range equality comparison |
 | `Int32x4` SIMD vector additions | `3.14.0` | `dart:typed_data` | Bitwise negation `~`, `splat`, comparisons, `zero()`, `>>>` |
 | `NativeFinalizer.callback` & `Abi.iosArm64e` / `macosArm64e` | `3.14.0` | `dart:ffi` | Exposes callback pointer and Apple pointer-auth ABIs |

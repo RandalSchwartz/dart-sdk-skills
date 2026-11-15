@@ -75,6 +75,9 @@ Every active experimental flag shipped in Dart/Flutter stable binaries:
 | **`enhanced-parts`** | Generalized nested parts with imports and exports | `part 'subpart.dart';` with its own `import` |
 | **`static-extensions`** | Extension blocks with static members and constructors | `extension Math on double { static double pi = ...; }` |
 | **`this-promotion`** | Flow analysis type promotion directly on `this` *(graduating in Dart 3.15)* | `if (this is Specialized) { ... }` |
+| **`promotion-chain-intersection-join`** | Enhanced promotion chain join algorithm preserving common promotions across branches *(graduating in Dart 3.15)* | `if (c) { o as B; o as D; } else { o as C; o as D; } o.f();` |
+| **`single-combinators`** | Enforce at most one `show` or `hide` combinator per `import`/`export` directive *(graduating in Dart 3.15)* | `import 'dart:math' show min, max;` |
+| **`receiver-type-inference`** | Type inference of generic receivers in non-empty contexts | Enhanced generic receiver type inference |
 | **`data-assets`** | Bundling and loading data assets in build hooks | `hook/build.dart` data asset integration |
 | **`anonymous-methods`** | Full anonymous method syntax with explicit returns | First-class inline anonymous methods |
 | **`unquoted-imports`** | Shorter import syntax without string quoting | Clean module import grammar |

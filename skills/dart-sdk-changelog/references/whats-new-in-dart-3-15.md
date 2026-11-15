@@ -119,6 +119,8 @@ void main() {
 ### `dart:js_interop`
 - **Bitwise Operator Extensions on `JSAny`**:
   Added `leftShift`, `rightShift`, `bitwiseAnd`, `bitwiseOr`, `bitwiseXor`, and `bitwiseNot` to `JSAnyOperatorExtension` for JavaScript `<<`, `>>`, `&`, `|`, `^`, and `~` operators, supporting both JavaScript `number` and `bigint` values (SDK issue [#64558](https://github.com/dart-lang/sdk/issues/64558)).
+- **`jsThrow`**:
+  Added `jsThrow` to throw a JavaScript error directly without any Dart wrapper objects.
 
 ---
 
@@ -131,6 +133,10 @@ void main() {
 ### Analyzer
 - **Consistent `operator []=` Type Diagnostics**:
   When a value assigned through `operator []=` (in `a[i] = v`, `a[i] += v`, `a[i] ??= v`, `a[i]++`, and similar compound assignments) is not assignable to the parameter type, the analyzer now reports `argument_type_not_assignable` instead of `invalid_assignment`, matching how non-assignable index expressions are reported (SDK issue [#64561](https://github.com/dart-lang/sdk/issues/64561)).
+
+### Dart Development Compiler (`dartdevc`)
+- **Generic Function Type Parameter Capture Fix**:
+  Fixed a bug where a type parameter from an enclosing scope could be incorrectly captured by a generic function type declaring a type parameter of the same name, producing the wrong runtime type (SDK issue [#64517](https://github.com/dart-lang/sdk/issues/64517)).
 
 ### Pub
 - **Reproducible Package Archives**:

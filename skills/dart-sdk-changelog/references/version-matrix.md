@@ -51,7 +51,7 @@ A searchable reference mapping language features, keywords, syntax constructs, a
 | `double.maxSafeInteger` / `double.minSafeInteger` | `3.15.0` *(beta)* | `dart:core` | IEEE 754 exact safe integer bounds ($\pm(2^{53} - 1)$) |
 | `imul32(int a, int b)` | `3.15.0` *(beta)* | `dart:math` | 32-bit signed wrapping integer multiplication |
 | `Int32x4.operator *` | `3.15.0` *(beta)* | `dart:typed_data` | Lane-wise 32-bit wrapping multiplication |
-| `JSAnyOperatorExtension` bitwise operators | `3.15.0` *(beta)* | `dart:js_interop` | `leftShift`, `rightShift`, `bitwiseAnd`, `bitwiseOr`, `bitwiseXor`, `bitwiseNot` |
+| `JSAnyOperatorExtension` bitwise operators & `WrappedPromiseError` | `3.15.0` *(beta)* | `dart:js_interop` | Bitwise ops on `JSAny`, `jsThrow`, `WrappedPromiseError` |
 | `rangeEquals` (typed lists & `ByteData`) | `3.14.0` | `dart:typed_data` | High-performance range equality comparison |
 | `Int32x4` SIMD vector additions | `3.14.0` | `dart:typed_data` | Bitwise negation `~`, `splat`, comparisons, `zero()`, `>>>` |
 | `NativeFinalizer.callback` & `Abi.iosArm64e` / `macosArm64e` | `3.14.0` | `dart:ffi` | Exposes callback pointer and Apple pointer-auth ABIs |

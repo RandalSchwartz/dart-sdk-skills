@@ -8,7 +8,7 @@ An authoritative, searchable reference mapping every major Flutter release to it
 
 | Flutter Version | Bundled Dart SDK | Release Date | Headline Framework Milestones |
 | :--- | :--- | :--- | :--- |
-| **Flutter 3.50+** | `Dart 3.14.0` | November 2026 (v3.50.0 stable) | **Current Stable Milestone**: Bundled with Dart 3.14 (`dart migrate`, `dart run -e`, SIMD vector operations, `rangeEquals`, hardware Wasm `v128`), formal deprecation of SDK-bundled `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favor of standalone `material_ui` and `cupertino_ui` packages, `DropdownButtonFormField.enabled` & optional `onChanged` (`material_ui` 1.8.0), native soft-hyphen (`U+00AD`) rendering & `Hyphens` enum (`TextStyle.getParagraphStyle`), Web `viewport-fit=cover` `SafeArea` support, RTL bidirectional `WidgetSpan` visual ordering, Android release-mode `Intent` verification & engine flag restrictions |
+| **Flutter 3.50+** | `Dart 3.14.x` | November–December 2026 (v3.50.2 stable) | **Current Stable Milestone**: Bundled with Dart 3.14 (`3.14.2` in v3.50.2; `dart migrate`, `dart run -e`, SIMD vector operations, `rangeEquals`, hardware Wasm `v128`), formal deprecation of SDK-bundled `package:flutter/material.dart` and `package:flutter/cupertino.dart` in favor of standalone `material_ui` and `cupertino_ui` packages, `DropdownButtonFormField.enabled` & optional `onChanged` (`material_ui` 1.8.0), native soft-hyphen (`U+00AD`) rendering & `Hyphens` enum (`TextStyle.getParagraphStyle`), Web `viewport-fit=cover` `SafeArea` support, RTL bidirectional `WidgetSpan` visual ordering, Android release-mode `Intent` verification & engine flag restrictions; patch releases (`3.50.1`/`3.50.2`) add `gen-l10n` support for standalone `material_ui`/`cupertino_ui`, Android dot/underscore asset & Gradle configuration cache fixes, and Web `--wasm` COI stability |
 | **Flutter 3.47+** | `Dart 3.13.x` | August 2026 (v3.47.9 stable) | Primary Constructors (`class C(...)`), concise constructor bodies, initial standalone `material_ui` (1.1.0) & `cupertino_ui` (1.0.1) stabilization, extensible `ContextMenuButtonKind` & `ContextMenuButtonItem.kind`, removal of `describeEnum`, pub workspace native asset test fixes, Android 14+ updatable Conscrypt APEX root CA store (Dart 3.13.7) |
 | **Flutter 3.44+** | `Dart 3.12.x` | May 2026 (v3.44.9 stable) | **Decoupled Architecture & SPM Milestone**: Standalone `material_ui` and `cupertino_ui` packages introduced (`sdk: ">=3.44.0"`), Swift Package Manager becomes default dependency manager for Apple platforms, headless `package:flutter/widgets.dart` core architecture |
 | **Flutter 3.41+** | `Dart 3.11.x` | February 2026 (v3.41.9 stable) | Bundled with Dart 3.11 (Windows Unix domain sockets, `JSSymbol`), performance tooling and DevTools integrations |
@@ -43,10 +43,10 @@ An authoritative, searchable reference mapping every major Flutter release to it
 
 1. **`flutter --version` CLI output**:
    ```bash
-   Flutter 3.50.0 • channel stable
-   Framework • revision ab2912035e
-   Engine • revision 371f77202a
-   Tools • Dart 3.14.0 • DevTools 2.61.0
+   Flutter 3.50.2 • channel stable
+   Framework • revision 7ba05ddf9b
+   Engine • revision ...
+   Tools • Dart 3.14.2 • DevTools 2.61.0
    ```
 2. **`pubspec.yaml` environment bounds**:
    ```yaml

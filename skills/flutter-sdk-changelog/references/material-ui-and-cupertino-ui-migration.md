@@ -138,7 +138,7 @@ class MyApp extends StatelessWidget {
 
 ### 4. Localization Configuration
 
-The standalone packages provide updated global localizations directly:
+The standalone packages provide updated global localizations directly (Flutter `3.50.2+` also fixes `gen-l10n` so generated `app_localizations.dart` imports standalone `material_ui`/`cupertino_ui` delegates rather than `flutter/widgets.dart`):
 
 ```dart
 import 'package:flutter/widgets.dart';

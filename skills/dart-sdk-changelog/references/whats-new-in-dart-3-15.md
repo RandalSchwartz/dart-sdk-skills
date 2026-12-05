@@ -116,7 +116,16 @@ void main() {
 }
 ```
 
+### `dart:io`
+- **Breaking Change (Windows `SecurityContext` CryptoAPI Verification)**: On Windows, `SecurityContext.defaultContext` and `SecurityContext(withTrustedRoots: true)` now verify certificate chains using the Windows certificate verifier (CryptoAPI) instead of copying certificates from Windows stores into BoringSSL (SDK issue [#64806](https://github.com/dart-lang/sdk/issues/64806)):
+  - Certificates in the "Untrusted Certificates" (`Disallowed`) store and Extended Key Usage restrictions are respected, and Windows can download missing roots/intermediates (AIA) on demand (SDK issue [#52266](https://github.com/dart-lang/sdk/issues/52266)).
+  - Certificates only in `CA`, `TRUST`, or `MY` stores are no longer treated as trust anchors (only intermediates), and `badCertificateCallback` is called at most once per handshake after verification completes.
+- **`Cookie.domain` Validation**: Setting `Cookie.domain` to a string containing characters other than ASCII letters, digits, `-`, and `.`, or ending with `.`, now throws a `FormatException`.
+
 ### `dart:js_interop`
+- **Breaking Change (`Function.toJS` / `Function.toJSCaptureThis`)**: No longer supports Dart functions returning a `Future` (reverting the support added in Dart 3.14). Functions returning a `Future` must convert the returned `Future` to a `JSPromise` explicitly via `Future.toJS` (SDK issue [#64996](https://github.com/dart-lang/sdk/issues/64996)).
+- **`WrappedPromiseError`**: Added `WrappedPromiseError` to represent the error type produced by `FutureOfJSAnyToJSPromise.toJS` and `FutureOfVoidToJSPromise.toJS` when wrapping a Dart error.
+- **Enumerable Wrapper Properties**: Objects created from `createJSInteropWrapper`, `createDartExport`, and `createStaticInteropMock` now have enumerable properties (for example `Object.keys` returns all exported properties).
 - **Bitwise Operator Extensions on `JSAny`**:
   Added `leftShift`, `rightShift`, `bitwiseAnd`, `bitwiseOr`, `bitwiseXor`, and `bitwiseNot` to `JSAnyOperatorExtension` for JavaScript `<<`, `>>`, `&`, `|`, `^`, and `~` operators, supporting both JavaScript `number` and `bigint` values (SDK issue [#64558](https://github.com/dart-lang/sdk/issues/64558)).
 - **`jsThrow`**:
@@ -131,11 +140,14 @@ void main() {
   `dart build cli` now supports `-D` / `--define=<key=value>` to pass compile-time environment declarations when building standalone native CLI bundles.
 
 ### Analyzer
+- **Single-File Persistent Cache (`.analysis-cache`)**: The analysis server (used by IDEs and `dart analyze`) now stores its persistent cache in a single 4 GiB sparse file inside `~/.dartServer/.analysis-cache` (or `%LOCALAPPDATA%\.dartServer\.analysis-cache` on Windows) instead of one file per entry in `.analysis-driver`, significantly reducing system CPU overhead (SDK issue [#64297](https://github.com/dart-lang/sdk/issues/64297)).
 - **Consistent `operator []=` Type Diagnostics**:
   When a value assigned through `operator []=` (in `a[i] = v`, `a[i] += v`, `a[i] ??= v`, `a[i]++`, and similar compound assignments) is not assignable to the parameter type, the analyzer now reports `argument_type_not_assignable` instead of `invalid_assignment`, matching how non-assignable index expressions are reported (SDK issue [#64561](https://github.com/dart-lang/sdk/issues/64561)).
 
-### Dart Development Compiler (`dartdevc`)
-- **Generic Function Type Parameter Capture Fix**:
+### Web Compilers (`dart2js` & `dartdevc`)
+- **Breaking Change (Deprecated JS Interop Libraries Rejected by Default)**: `dart compile js` (`dart2js`) and `dartdevc` now reject deprecated JS interop libraries (`dart:html`, `dart:html_common`, `dart:indexed_db`, `dart:js`, `dart:js_util`, `dart:svg`, `dart:web_audio`, `dart:web_gl`, and `package:js`) by default, and resolve their `dart.library.*` environment conditions to `false`. Pass `--deprecated-js-interop` to temporarily opt back in while migrating to `package:web` and `dart:js_interop`; this flag will be removed in Dart 4.0.0 (SDK issue [#64523](https://github.com/dart-lang/sdk/issues/64523)).
+- **`dart2js` `WeakMap` Hash Codes**: JS objects that do not get intercepted as a specific class (for example `dart:html` types) now use a `WeakMap` to compute a random hash code instead of returning `0`, which may affect `HashMap`/`HashSet` iteration order.
+- **`dartdevc` Generic Function Type Parameter Capture Fix**:
   Fixed a bug where a type parameter from an enclosing scope could be incorrectly captured by a generic function type declaring a type parameter of the same name, producing the wrong runtime type (SDK issue [#64517](https://github.com/dart-lang/sdk/issues/64517)).
 
 ### Pub

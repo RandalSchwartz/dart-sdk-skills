@@ -82,7 +82,7 @@ void processSimd() {
 ### `dart:js_interop`
 
 #### Async Dart Functions in `Function.toJS`
-- `Function.toJS` and `Function.toJSCaptureThis` now directly support Dart functions (without optional positional parameters) that return `Future<T>` (where `T` is `void` or a subtype of `JSAny?`), automatically converting the returned `Future` into a JavaScript `JSPromise` (SDK issue [#63496](https://github.com/dart-lang/sdk/issues/63496)).
+- `Function.toJS` and `Function.toJSCaptureThis` now directly support Dart functions (without optional positional parameters) that return `Future<T>` (where `T` is `void` or a subtype of `JSAny?`), automatically converting the returned `Future` into a JavaScript `JSPromise` (SDK issue [#63496](https://github.com/dart-lang/sdk/issues/63496)). *(Note: This automatic `Future` return conversion is reverted in Dart 3.15 in favor of explicit `Future.toJS`.)*
 
 #### Generic `external` Extension Members
 - `external` extension members can now be declared on generic type parameters bounded by a JS interop type (for example `extension <T extends JSObject> on T { external void log(); }`, SDK issue [#61248](https://github.com/dart-lang/sdk/issues/61248)).
@@ -161,4 +161,12 @@ Direct extensions to convert between Dart primitive lists and JavaScript arrays 
   - `dart2wasm` now emits standardized WebAssembly `try_table` exception handling instructions by default (SDK issue [#54394](https://github.com/dart-lang/sdk/issues/54394)) and requires native `wasm:js-string` built-in support (SDK issue [#63543](https://github.com/dart-lang/sdk/issues/63543)).
   - `dart.library.isolate` now evaluates to `false` in conditional imports (`if (dart.library.isolate)`) when compiling with `dart2wasm` (SDK issue [#64328](https://github.com/dart-lang/sdk/issues/64328)).
 - **`--no-deprecated-js-interop` Flag**: Added `--[no-]deprecated-js-interop` to `dart compile js` (`dart2js`) and `dartdevc` to disallow importing legacy web libraries (`dart:html`, `dart:js`, `dart:js_util`, `dart:svg`, `dart:indexed_db`, `dart:web_audio`, `dart:web_gl`) and evaluate their `dart.library.*` environment conditions to `false` (SDK issue [#63919](https://github.com/dart-lang/sdk/issues/63919)).
+
+---
+
+## 3. Patch Releases (`3.14.1` – `3.14.3`)
+
+- **`3.14.1`** (2026-11-17): Fixes an AOT compiler crash (`linearscan.cc: unreachable code`) when a `final` local assigned in a pattern `switch` is captured by a closure (SDK issue [#64917](https://github.com/dart-lang/sdk/issues/64917)).
+- **`3.14.2`** (2026-12-01): Fixes `Process.start` and `Process.run` failing with `ENOENT` on macOS versions before macOS 26 when `executable` is a relative path containing `/` resolved against `workingDirectory` (SDK issue [#64956](https://github.com/dart-lang/sdk/issues/64956)).
+- **`3.14.3`**: Updates `dart migrate` to reject pub workspace roots instead of editing workspace member files without bumping member SDK constraints (SDK issue [#65165](https://github.com/dart-lang/sdk/issues/65165)).
 

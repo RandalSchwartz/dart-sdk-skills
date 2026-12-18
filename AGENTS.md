@@ -25,6 +25,23 @@ Whenever a new Dart SDK version (for example `3.15.0`, `3.16.0`, `4.0.0`) is rel
 
 ---
 
+## 👀 Upcoming: Dart 4 Watchlist (Links Only — Not Yet in `SKILL.md`)
+
+Dart 4 is tentatively scheduled for **Q2 2027**. Do **not** update `skills/dart-sdk-changelog/SKILL.md` triggers, `version-matrix.md`, or `skills-lock.json` for Dart 4 as a shipped SDK until Dart 4 beta/stable releases land. Use these links as reference when auditing Dart 3.14+ prep notes and preparing the eventual Dart 4 guide:
+
+- **Living migration guide**: [Prepare for Dart 4](https://dart.dev/resources/dart-4-migration) (shortlink: [dart.dev/dart-4](https://dart.dev/dart-4), Markdown: [dart-4-migration.md](https://dart.dev/resources/dart-4-migration.md))
+- **Pre-3.0 language version cutoff & `dart migrate` Pub workspaces gap**: [dart-lang/sdk#65176](https://github.com/dart-lang/sdk/issues/65176)
+- **Legacy web & JS interop removal**: [dart-lang/sdk#63919](https://github.com/dart-lang/sdk/issues/63919), [dart-lang/sdk#64523](https://github.com/dart-lang/sdk/issues/64523) (`--no-deprecated-js-interop` in Dart 3.14, rejected by default in Dart 3.15)
+- **`dart:mirrors` removal**: [dart-lang/sdk#44489](https://github.com/dart-lang/sdk/issues/44489) (`@deprecated` in Dart 3.14)
+- **`dart pub global` replacement**: [dart-lang/sdk#64955](https://github.com/dart-lang/sdk/issues/64955)
+- **`package:dart_internal` removal**: [dart-lang/language#4744](https://github.com/dart-lang/language/issues/4744)
+- **Multiple `show`/`hide` combinators (language version 3.15)**: [dart-lang/language#2824](https://github.com/dart-lang/language/issues/2824)
+- **Legacy function type & `typedef` syntax (language version 4.0)**: [dart-lang/language#2901](https://github.com/dart-lang/language/issues/2901), [dart-lang/language#2517](https://github.com/dart-lang/language/issues/2517)
+- **32-bit IA32 VM removal**: [dart-lang/sdk#59698](https://github.com/dart-lang/sdk/issues/59698)
+- **SDK upper-bound guidance**: Keep package constraints at `<4.0.0` ahead of Dart 4 beta.
+
+---
+
 ## 🔄 Runbook 2: Updating for New Flutter Framework Releases
 
 Whenever a new Flutter version (for example `3.47.0`, `3.50.0`, `4.0.0`) is released:

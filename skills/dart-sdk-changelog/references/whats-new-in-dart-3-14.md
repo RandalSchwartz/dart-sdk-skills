@@ -164,9 +164,10 @@ Direct extensions to convert between Dart primitive lists and JavaScript arrays 
 
 ---
 
-## 3. Patch Releases (`3.14.1` – `3.14.3`)
+## 3. Patch Releases (`3.14.1` – `3.14.4`)
 
 - **`3.14.1`** (2026-11-17): Fixes an AOT compiler crash (`linearscan.cc: unreachable code`) when a `final` local assigned in a pattern `switch` is captured by a closure (SDK issue [#64917](https://github.com/dart-lang/sdk/issues/64917)).
 - **`3.14.2`** (2026-12-01): Fixes `Process.start` and `Process.run` failing with `ENOENT` on macOS versions before macOS 26 when `executable` is a relative path containing `/` resolved against `workingDirectory` (SDK issue [#64956](https://github.com/dart-lang/sdk/issues/64956)).
 - **`3.14.3`** (2026-12-08): Updates `dart migrate` to reject pub workspace roots instead of editing workspace member files without bumping member SDK constraints (SDK issue [#65165](https://github.com/dart-lang/sdk/issues/65165)).
+- **`3.14.4`** (2026-12-15): Fixes a `dart2wasm` bug where passing `null` for an optional parameter whose default value differs across method overrides could be replaced by the override's default value (SDK issue [#64788](https://github.com/dart-lang/sdk/issues/64788)).
 
